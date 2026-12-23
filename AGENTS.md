@@ -24,12 +24,16 @@
 
 ## Code organization
 
-- `src/web_info_extractor/` contains the package.
-  - `parser.py`: HTML parsing function and result data structure.
-  - `extractor.py`: `WebInfoExtractor` class for HTTP fetching and extraction.
-  - `__init__.py`: public exports and simple command-line entry point.
-- `tests/` contains pytest tests.
-- `pyproject.toml` contains project metadata and tool configuration.
+- `src/web_info_extractor/`
+  - `parser.py`: `PageInfo` data structure and `parse_html()` function.
+  - `extractor.py`: `WebInfoError` exception and `WebInfoExtractor` class.
+  - `__init__.py`: public exports and `main()` command-line entry point.
+- `tests/`
+  - `test_parser.py`: tests for title and link parsing.
+  - `test_extractor.py`: tests for HTTP fetching and error handling.
+  - `test_cli.py`: tests for the command-line entry point.
+- `pyproject.toml`: project metadata, dependencies, Ruff configuration, and pytest configuration.
+- `.pre-commit-config.yaml`: Ruff lint and format hooks.
 
 ## Coding standards
 
@@ -40,6 +44,32 @@
 - Keep line length at 88 characters and follow the configured Ruff rules.
 - Do not add dependencies that are not needed for the feature.
 - Do not commit secrets, tokens, virtual environments, or generated build artifacts.
+
+## Testing and quality checks
+
+- Run the tests with coverage:
+
+  ```bash
+  uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing
+  ```
+
+- The project must keep 100% statement coverage for `src/web_info_extractor` and at least 50% branch coverage. The current tests achieve 100% statement coverage and 100% branch coverage.
+- Tests must not depend on real websites. Mock `requests.get` and use in-memory HTML strings.
+- Run Ruff lint and format checks:
+
+  ```bash
+  uv run ruff check .
+  uv run ruff format --check .
+  ```
+
+- Install the Git Hook and run all pre-commit checks:
+
+  ```bash
+  uv run pre-commit install
+  uv run pre-commit run --all-files
+  ```
+
+- Before committing a change to parser or extractor behavior, update or add tests and rerun the coverage command.
 
 ## Agent behavior
 
